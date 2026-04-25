@@ -1,0 +1,97 @@
+<div class="container mt-4">
+  <div class="card shadow border-0 bg-white">
+    <div class="card-header text-white py-3" style="background-color: #c97d60;">
+      <h5 class="mb-0 font-weight-bold"><i class="bi bi-person-plus me-2"></i>Registrar Nuevo Paciente</h5>
+    </div>
+    <div class="card-body p-4">
+      <form (ngSubmit)="guardarPaciente()" #pacienteForm="ngForm">
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="cedula" class="form-label fw-semibold text-secondary">Documento de Identidad</label>
+            <input id="cedula"
+                   class="form-control"
+                   type="number"
+                   placeholder="Ej: 12345678"
+                   [(ngModel)]="paciente.cedula"
+                   name="cedula"
+                   required
+                   #documento="ngModel">
+            @if (documento.invalid && (documento.dirty || documento.touched)) {
+              <div class="text-danger small mt-1">El documento es obligatorio.</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="nombre" class="form-label fw-semibold text-secondary">Nombre</label>
+            <input id="nombre"
+                   class="form-control"
+                   placeholder="Primer y segundo nombre"
+                   [(ngModel)]="paciente.nombre"
+                   name="nombre"
+                   required
+                   #nombre="ngModel">
+            @if (nombre.invalid && (nombre.dirty || nombre.touched)) {
+              <div class="text-danger small mt-1">El nombre es obligatorio.</div>
+            }
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="apellido" class="form-label fw-semibold text-secondary">Apellido</label>
+            <input id="apellido"
+                   class="form-control"
+                   type="text"
+                   placeholder="Apellidos completos"
+                   [(ngModel)]="paciente.apellido"
+                   name="apellido"
+                   required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="telefono" class="form-label fw-semibold text-secondary">Teléfono</label>
+            <input id="telefono"
+                   class="form-control"
+                   type="tel"
+                   placeholder="Ej: 3001234567"
+                   [(ngModel)]="paciente.telefono"
+                   name="telefono"
+                   required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="fechaNacimiento" class="form-label fw-semibold text-secondary">Fecha de Nacimiento</label>
+          <input id="fechaNacimiento"
+                 class="form-control"
+                 type="date"
+                 [(ngModel)]="paciente.fechaNacimiento"
+                 name="fechaNacimiento"
+                 required>
+        </div>
+
+        <div class="mb-4">
+          <label for="direccion" class="form-label fw-semibold text-secondary">Dirección de Residencia</label>
+          <input id="direccion"
+                 class="form-control"
+                 placeholder="Ej: Calle 10 #20-30"
+                 [(ngModel)]="paciente.direccion"
+                 name="direccion"
+                 required>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button class="btn btn-lg flex-grow-1 shadow-sm text-white" type="submit" [disabled]="pacienteForm.invalid" 
+                  style="background-color: #c97d60; border-color: #c97d60;">
+            Confirmar Registro
+          </button>
+          <button class="btn btn-outline-secondary btn-lg" type="button" [routerLink]="['/busqueda']">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

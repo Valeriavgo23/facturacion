@@ -1,0 +1,29 @@
+
+###
+POST http://localhost:8080/api/citas
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{
+    "idCita": 2,
+    "fecha" : "2026-04-24T23:59:00",
+    "motivo": "Consulta médica de control anual",
+    "idPaciente": 2
+}
+
+###
+POST http://localhost:8080/api/pacientes
+Content-Type: application/json
+Authorization: Basic admin admin123
+
+{
+    "idPaciente" : 2,
+    "cedula": 1020304050,
+    "nombre" : "Emilio ",
+    "apellido" : "Sanchez",
+    "fechaNacimiento" : "1998-04-24",
+    "telefono": "3147603990",
+    "direccion" : "calle 34-78 Santa Ana"
+
+}
+

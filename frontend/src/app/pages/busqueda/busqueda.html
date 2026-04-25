@@ -1,0 +1,72 @@
+<div style="background-color: #c97d60; min-height: 100vh;" class="d-flex align-items-center justify-content-center">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <!-- Caja de Búsqueda -->
+        <div class="card shadow mb-4">
+          <div class="card-body text-center">
+            <img src="https://th.bing.com/th?q=Icono+Barias+Personas&w=120&h=120&c=1&rs=1&qlt=70&o=7&cb=1&dpr=1.3&pid=InlineBlock&rm=3&mkt=es-XL&cc=CO&setlang=es&adlt=moderate&t=1&mw=247" class="mb-3 rounded">
+            <h2 class="h4 mb-1">Búsqueda de Pacientes</h2>
+            <p class="text-secondary small">Hospital Raúl Orejuela Bueno</p>
+            <div class="input-group mt-4">
+              <input type="text" 
+                     class="form-control form-control-lg" 
+                     placeholder="Número de documento..." 
+                     [(ngModel)]="documento"
+                     (keyup.enter)="buscar()">
+              <button class="btn text-white" type="button" (click)="buscar()" style="background-color: #c97d60; border-color: #c97d60;">
+                <i class="bi bi-search me-1"></i> Buscar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado: Paciente Encontrado -->
+        @if (busquedaRealizada && pacienteEncontrado) {
+          <div class="card shadow animate__animated animate__fadeIn" style="border-left: 5px solid #c97d60;">
+            <div class="card-body bg-white">
+              <div class="d-flex align-items-center mb-3">
+                <div class="p-3 rounded-circle me-3" style="background-color: rgba(201, 125, 96, 0.1);">
+                  <i class="bi bi-person-check-fill fs-3" style="color: #c97d60;"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-0">{{ pacienteEncontrado.nombre }} {{ pacienteEncontrado.apellido }}</h5>
+                  <small class="text-muted">Documento: {{ pacienteEncontrado.cedula }}</small>
+                </div>
+              </div>
+              <button class="btn w-100" style="color: #c97d60; border-color: #c97d60;">Ver Historia Clínica</button>
+            </div>
+          </div>
+        }
+
+        <!-- Resultado: No Encontrado -->
+        @if (busquedaRealizada && !pacienteEncontrado) {
+          <div class="card border-warning shadow animate__animated animate__fadeIn">
+            <div class="card-body text-center py-5 bg-white">
+              <div class="mb-3 text-warning">
+                <i class="bi bi-person-fill-slash" style="font-size: 3.5rem;"></i>
+              </div>
+              <h4 class="fw-bold">Paciente no registrado</h4>
+              <p class="text-muted mb-4">
+                No encontramos resultados para el documento:<br>
+                <span class="badge bg-light text-dark border fs-6 mt-2">{{ documento }}</span>
+              </p>
+              
+              <div class="d-grid gap-2">
+                <button class="btn btn-lg shadow text-white" 
+                        [routerLink]="['/crear-paciente']" 
+                        [queryParams]="{ cedula: documento }"
+                        style="background-color: #c97d60; border-color: #c97d60;">
+                  <i class="bi bi-person-plus-fill me-2"></i>Registrar como nuevo
+                </button>
+                <button class="btn btn-link btn-sm text-secondary" (click)="busquedaRealizada = false">
+                  Limpiar búsqueda
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
